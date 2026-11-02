@@ -129,6 +129,7 @@ Grants and awards
 
 Research Projects
 ======
+* SGR 01308 (2025): Dynamics in Neuronal Networks. € 60.000,00. Type of participation: Co-PI.
 * RYC2022-035145-I: ayudas Ramón y Cajal, convocatoria 2022, to Dr. Hernando Martinez Vergara in Fundació De Recerca Clínic Barcelona-Institut D'investigacions Biomèdiques August Pi I Sunyer. From April 2024 to March 2029. € 314.350,00. Type of participation: principal investigator.
 * PID2023-150497OA-I00: AEI-Proyectos Generación de Conocimiento, convocatoria 2023: to Dr. Hernando Martinez Vergara in Fundació De Recerca Clínic Barcelona-Institut D'investigacions Biomèdiques August Pi I Sunyer. From December 2024 to December 2027. € 185.000,00. Type of participation: principal investigator.
 * 853413: “Elucidating the Basal Ganglia Circuits for Reward Expectation”. European Research Council Starting Grant (LS5), 2019 call, to Marcus Stephenson-Jones in University College London. From January 2020 to December 2024. € 1.498.100,00. Type of participation: postdoctoral researcher.
