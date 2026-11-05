@@ -198,7 +198,7 @@ Reviewing and evaluating
 Outreach activities
 ======
 * Speaker at the IDIBAPS PhD Day, Barcelona 2026
-* Speaker at the Growth Lab, Talks and Events series, Barcelona 2026
+* Speaker at the Growth Lab, Talks and Events series, Barcelona March and November 2026
 * Outreach participant in "Setmana de la Ciencia", Barcelona 2026
 * Outreach participant in Skype a Scientist program 2021 - 2022
 * Speaker to Santander Bank high-school student awardees, Heidelberg 2016
