@@ -1,6 +1,6 @@
 # hernandomv.github.io
 
-Personal website of Hernando Martínez Vergara, built with [Astro](https://astro.build) and deployed to GitHub Pages by GitHub Actions on every push to `main`. It shares its design with the [Learning Circuits Lab website](https://learningcircuitslab.github.io).
+Personal website of Hernando Martínez Vergara, built with [Astro](https://astro.build) and deployed to GitHub Pages by GitHub Actions on every push to `master`. It shares its design with the [Learning Circuits Lab website](https://learningcircuitslab.github.io).
 
 ## Editing
 
