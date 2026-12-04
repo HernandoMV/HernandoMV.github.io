@@ -1,5 +1,6 @@
 // Profiles shown in the hero and the footer. Edit here.
-export const EMAIL = 'hmartinez@recerca.clinic.cat';
+export const EMAIL = 'hmartinez@recerca.clinic.cat'; // institutional
+export const EMAIL_PERSONAL = 'hvergarabio@gmail.com';
 export const profiles = [
   { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=85xaFPUAAAAJ&hl=en' },
   { label: 'ORCID', href: 'https://orcid.org/0000-0001-6904-2311' },

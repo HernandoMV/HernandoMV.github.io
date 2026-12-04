@@ -1,5 +1,5 @@
 ---
-import { EMAIL, profiles } from '../data/links';
+import { EMAIL, EMAIL_PERSONAL, profiles } from '../data/links';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
       <p>Ramón y Cajal Fellow · <a href="https://learningcircuitslab.github.io/">Learning Circuits Lab</a><br />
         <a href="https://www.clinicbarcelona.org/en/idibaps">Fundació de Recerca Clínic Barcelona – IDIBAPS</a><br />
         C/ del Rosselló 149, 08036 Barcelona, Spain</p>
-      <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+      <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a><br /><a href={`mailto:${EMAIL_PERSONAL}`}>{EMAIL_PERSONAL}</a></p>
     </div>
     <ul class="social">
       {profiles.map((p) => <li><a href={p.href}>{p.label}</a></li>)}

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getPublications, pubHref } from '../lib/pubs';
 import { marked } from '../lib/inline';
-import { EMAIL, profiles } from '../data/links';
+import { EMAIL, EMAIL_PERSONAL, profiles } from '../data/links';
 
 const LAB = 'https://learningcircuitslab.github.io';
 const pubs = await getPublications();
@@ -81,7 +81,8 @@ const path = [
         </div>
         <ul class="profiles">
           {profiles.slice(0, 4).map((p) => <li><a href={p.href}>{p.label}</a></li>)}
-          <li><a href={`mailto:${EMAIL}`}>Email</a></li>
+          <li><a href={`mailto:${EMAIL}`}>Email (work)</a></li>
+          <li><a href={`mailto:${EMAIL_PERSONAL}`}>Email (personal)</a></li>
         </ul>
       </div>
       <div class="portrait">
