@@ -1,0 +1,175 @@
+# CV content. Each section has an id (used in the page's side menu), a title and items.
+# Items in "entries" sections take: what, where, when, and optional points (bullets) and link.
+# Items in "list" sections take: text, and optional when. Inline Markdown works: [text](url), *italic*, **bold**.
+
+positions:
+  - what: Ramón y Cajal Fellow and Group Leader
+    where: "[Learning Circuits Lab](https://learningcircuitslab.github.io/), FRCB-IDIBAPS, Barcelona"
+    when: 2024 – present
+    points:
+      - Leading a research group on the basal ganglia circuits that control learned and innate behaviour.
+      - Part of the [Brain Circuits and Behavior Lab](https://www.braincircuitsbehavior.org/) with the groups of Jaime de la Rocha and Albert Compte.
+  - what: Head of Neuroanalytics and Multiomics
+    where: EsyaLabs (start-up in neurodegeneration diagnostics)
+    when: 2023 – 2024
+    points:
+      - Developed automatic high-throughput image analysis methods, speeding the analysis of complex datasets by a factor of 1000.
+      - Combined multi-omics (transcriptomics, proteomics) and multimodal data with modelling and machine learning for the detection and classification of neurodegenerative diseases.
+      - Established CI/CD practices in the team.
+      - Market analysis and product placement strategies for neurodegenerative disease diagnostics and biomarkers; experience with medical regulatory environments (e.g. FDA).
+      - Raised over £350K in funding through grants and competitions; published one scientific article.
+  - what: Senior Research Fellow (EMBO Long-Term Fellow)
+    where: "[Sainsbury Wellcome Centre](https://www.sainsburywellcome.org/), University College London"
+    when: 2018 – 2023
+    points:
+      - Led research on the neural basis of learning in mice, resulting in a [high-impact publication](https://doi.org/10.1038/s41586-025-09008-9).
+      - Supervised the scientific work of four researchers.
+      - Built over ten statistical workflows for complex time-series data with machine learning toolkits (e.g. scikit-learn) in Python.
+      - Designed two histological quantification and visualisation software packages in Python and Java, increasing efficiency twenty-fold.
+      - Designed and performed over fifty in vivo experiments combining behavioural training, electrophysiology, optogenetic and pharmacological manipulations and anatomical tracing.
+      - Over a hundred stereotactic brain surgeries in mice; extensive work with AAVs and other viruses to label and manipulate neurons.
+      - Engineered hardware for closed-loop control of experimental variables (electronics, robotics, Matlab and Python).
+      - Secured personal funding (over £70K) through a highly competitive international fellowship.
+      - Led the implementation of several institutional policies; organised dissemination events and public outreach.
+  - what: Graduate and Postdoctoral Researcher
+    where: "[European Molecular Biology Laboratory](https://www.embl.org/sites/heidelberg), Heidelberg"
+    when: 2012 – 2017
+    points:
+      - Led research on the evolution of the nervous system, resulting in seven articles in high-impact journals.
+      - Designed a high-throughput spatial transcriptomics method and developed software to build gene expression atlases (ImageJ, R).
+      - Managed an international, multidisciplinary collaboration on single-cell and spatial omics, resulting in a [publication in *Cell*](https://doi.org/10.1016/j.cell.2021.07.017).
+      - Wet-lab work including cloning, CRISPR-Cas9 gene editing, sequencing and phylogenetics, microinjection, histology, and confocal and electron microscopy.
+      - Designed motion-tracking software for freely moving animals (Matlab).
+      - Taught four introductory courses on image analysis and supervised two researchers.
+  - what: Graduate researcher
+    where: King's College London and San Francisco State University
+    when: 2009 – 2012
+    points:
+      - Research on muscle development using gene expression interference.
+      - Bioinformatic analysis of genetic interactions using graph theory.
+      - Secured personal funding (over $120K) through a highly competitive scholarship.
+
+education:
+  - what: PhD in Natural Sciences
+    where: Heidelberg University and EMBL International PhD Programme
+    when: 2016
+  - what: MSc in Cell and Developmental Biology
+    where: San Francisco State University (La Caixa fellow)
+    when: 2012
+  - what: MSc in Bioinformatics
+    where: King's College London
+    when: 2010
+  - what: BSc in Biotechnology
+    where: Universitat Autònoma de Barcelona
+    when: 2009
+
+grants:
+  - { text: "AEI R3-certified researcher", when: "2026" }
+  - { text: "Ramón y Cajal Fellowship (RYC2022-035145-I), €314,350", when: "2024 – 2029" }
+  - { text: "AEI Proyectos de Generación de Conocimiento (PID2023-150497OA-I00), principal investigator, €185,000", when: "2024 – 2027" }
+  - { text: "AGAUR SGR 01308, Dynamics in Neuronal Networks, co-PI, €60,000", when: "2025" }
+  - { text: "EMBO Long-Term Fellowship (ALTF 827-2018), £59,824", when: "2019 – 2020" }
+  - { text: "EMBL International PhD Programme, €48,000", when: "2012 – 2016" }
+  - { text: "La Caixa Scholarship for postgraduate studies in the USA, $120,000", when: "2010 – 2012" }
+  - { text: "Janelia Conference full travel grants, HHMI", when: "2015, 2016, 2018" }
+  - { text: "DeepMind / FENS grant for Computational Neuroscience, €1,150", when: "2017" }
+  - { text: "IRA Research Grant, San Francisco State University, $750", when: "2010" }
+  - { text: "Collaboration Scholarship, Spanish Government, €2,700", when: "2008 – 2009" }
+  - { text: "JAE CSIC “Introduction to Research” Scholarship, €1,000", when: "2008" }
+  - { text: "Menéndez Pelayo International University conference grant, €500", when: "2007" }
+
+projects:
+  - { text: "ERC Starting Grant 853413, “Elucidating the basal ganglia circuits for reward expectation” (PI M. Stephenson-Jones, UCL), postdoctoral researcher", when: "2020 – 2024" }
+  - { text: "Gatsby Foundation and Wellcome Trust core grants to T. Mrsic-Flogel and M. Stephenson-Jones (UCL), postdoctoral researcher", when: "2020 – 2025" }
+  - { text: "Simons Foundation 543021, International Brain Laboratory (UCL), postdoctoral researcher", when: "2018 – 2023" }
+  - { text: "ERC Advanced Grant 294810, “A neuron type atlas of the annelid brain” (PI D. Arendt, EMBL), graduate and postdoctoral researcher", when: "2012 – 2017" }
+  - { text: "NIH NIGMS SC3GM081165, “Molecular mechanisms underlying Xenopus somitogenesis” (PI C. Domingo, SFSU), researcher", when: "2011 – 2013" }
+
+supervision:
+  - { text: "Jules Santandreu Hofmann, undergraduate student (main supervisor)", when: "2026" }
+  - { text: "Lidia Moreno Herrero, undergraduate student (main supervisor)", when: "2026" }
+  - { text: "Nuo Dong, PhD student (main supervisor)", when: "2025 –" }
+  - { text: "Eloi Jacomet Cecilia, undergraduate student (main supervisor)", when: "2025" }
+  - { text: "Quentin Pajot-Moric, rotation PhD student, Stephenson-Jones lab (co-supervisor)", when: "2021" }
+  - { text: "Matthew Wisdom, research assistant, Stephenson-Jones lab (co-supervisor)", when: "2020" }
+  - { text: "Yasmin Meyer, research assistant, Stephenson-Jones lab (co-supervisor)", when: "2020" }
+  - { text: "Laura Schwarz, research assistant, Stephenson-Jones lab (co-supervisor)", when: "2019 – 2020" }
+  - { text: "Ryan Prestil, international summer student, Arendt lab (co-supervisor)", when: "2014" }
+  - { text: "David Puga, master student, Arendt lab (co-supervisor)", when: "2013" }
+
+teaching:
+  - { text: "Behavioural Module, SWC PhD course", when: "2018 – 2021" }
+  - { text: "Developmental Biology Module, EMBL PhD course", when: "2013 – 2016" }
+  - { text: "MAMED course for marine biology", when: "2015" }
+
+service:
+  - { text: "Young Ambassador, Spanish Society of Neuroscience (SENC)", when: "2026 –" }
+  - { text: "Mentor, EMBL Alumni Mentorship Programme", when: "2026 –" }
+  - { text: "Main organiser, FENS Forum satellite “From Neural Circuits to Choices”", when: "2026" }
+  - { text: "Main organiser, BARCCSYN conference", when: "2026" }
+  - { text: "Co-organiser, SWC-Gatsby Symposium", when: "2022" }
+  - { text: "Postdoc representative, Sainsbury Wellcome Centre", when: "2022 – 2023" }
+  - { text: "Designated trainer for behaviour, surgical procedures and perfusions, SWC", when: "2019 – 2023" }
+  - { text: "Co-organiser, Emerging Neuroscientists Seminar Series, SWC", when: "2020 – 2023" }
+  - { text: "Research Culture Working Groups, SWC", when: "2020 – 2023" }
+  - { text: "Teaching assistant, Neuromatch Academy", when: "2021" }
+  - { text: "Main co-organiser, EMBL PhD Symposium", when: "2013" }
+
+reviewing:
+  - { text: "Grant reviewer for AEI (Spanish Research Agency) and ANR (French National Research Agency)" }
+  - { text: "Reviewer for journals including *Nature* and *Nature Communications*" }
+  - { text: "Recommender (editor) and reviewer, Peer Community In Neuroscience", when: "2021 –" }
+
+outreach:
+  - { text: "Speaker, IDIBAPS PhD Day, Barcelona", when: "2026" }
+  - { text: "Speaker, Growth Lab Talks and Events series, Barcelona", when: "2026" }
+  - { text: "Setmana de la Ciència, Barcelona", when: "2026" }
+  - { text: "Skype a Scientist programme", when: "2021 – 2022" }
+  - { text: "Speaker to Santander Bank high-school awardees, Heidelberg", when: "2016" }
+  - { text: "Science Slam, Heidelberg", when: "2015" }
+
+talks:
+  - { text: "Invited talk, NeuCoME seminar series, Barcelona", when: "2025" }
+  - { text: "Selected talk, BARCCSYN meeting, Barcelona", when: "2024" }
+  - { text: "Poster, BioTechX conference, Basel", when: "2023" }
+  - { text: "Poster, AAIC conference, Amsterdam", when: "2023" }
+  - { text: "Selected talk, Instituto de Neurociencias Christmas meeting, Alicante", when: "2022" }
+  - { text: "Invited speaker, IDIBAPS SysNeuro journal club, Barcelona", when: "2022" }
+  - { text: "Poster, FENS Forum, Paris", when: "2022" }
+  - { text: "Invited speaker, UCL Bioimage Analysis series, London", when: "2021" }
+  - { text: "Seminar, Interdisciplinary Center for Neurosciences, Heidelberg University", when: "2018" }
+  - { text: "Invited speaker, Seminars in Evo-Devo, University of Cambridge", when: "2018" }
+  - { text: "Poster, Neuro-Evo II, Janelia Research Campus", when: "2018" }
+  - { text: "Talk, “Advances in molecular biology by young researchers”, CNB Madrid", when: "2017" }
+  - { text: "Invited speaker, “De la mer à l’image”, Banyuls-sur-Mer", when: "2017" }
+  - { text: "Short talk, Neptune EvoDevo Symposium, Lisbon", when: "2016" }
+  - { text: "Poster, Neuro-Evo I, Janelia Research Campus", when: "2016" }
+  - { text: "Short talk, COS Symposium “Darwin 2.0”, Heidelberg", when: "2015" }
+  - { text: "Poster, Hypothalamic Circuits, Janelia Research Campus", when: "2015" }
+  - { text: "Poster, Neurobiology of Action (ESF-FENS), Stresa", when: "2013" }
+  - { text: "Poster, BaMBa, Stanford", when: "2010" }
+
+training:
+  - { text: "Leadership and management skills, CRG Barcelona", when: "2025" }
+  - { text: "Leading collaborative projects, UCL (online)", when: "2021" }
+  - { text: "EMBO Laboratory Leadership course", when: "2021" }
+  - { text: "SWC leadership training pilot", when: "2020" }
+  - { text: "Cajal course in Computational Neuroscience, Lisbon", when: "2017" }
+  - { text: "Artificial Intelligence Nanodegree, Udacity", when: "2017" }
+  - { text: "Advanced R programming, Heidelberg", when: "2017" }
+  - { text: "Biotech entrepreneurship training, Heidelberg", when: "2016" }
+  - { text: "Writing and publishing scientific papers, EMBL, Cambridge", when: "2016" }
+  - { text: "R debugging and robust programming, Heidelberg", when: "2016" }
+  - { text: "EMBL advanced course in Software Carpentry, Heidelberg", when: "2014" }
+
+skills:
+  - Systems and behavioural neuroscience
+  - In vivo methods in rodents
+  - Cell and molecular biology
+  - Microscopy, histology and image analysis
+  - Statistics, data analysis and visualisation
+  - Software development
+  - Python, R, Matlab, ImageJ
+  - HPC clusters
+  - Project and team management
+  - Scientific communication

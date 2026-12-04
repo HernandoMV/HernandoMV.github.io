@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { parse } from '../lib/yaml';
+import raw from '../data/software.yaml?raw';
+const tools = parse(raw) as { name: string; text: string; href: string; image: string; tags: string[] }[];
+---
+<Base title="Software" description="Open software and hardware by Hernando Martínez Vergara: the Training Village and image analysis tools for neuroscience.">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Software</span>
+      <h1>Tools I have built</h1>
+      <p class="lead">Open code for behaviour, histology and image analysis. More from the lab on <a href="https://github.com/LearningCircuitsLab">GitHub</a> and on the <a href="https://learningcircuitslab.github.io/resources/">lab's resources page</a>.</p>
+      <div class="grid cols-2 tools">
+        {tools.map((t) => (
+          <a class="card reveal" href={t.href}>
+            <div class="media"><img src={t.image} alt="" loading="lazy" width="600" height="375" /></div>
+            <div class="body">
+              <h3>{t.name}</h3>
+              <p class="q">{t.text}</p>
+              <ul class="tags">{t.tags.map((x) => <li class="tag">{x}</li>)}</ul>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .tools { margin-top: 40px; }
+  .tags { margin-top: 10px; }
+</style>

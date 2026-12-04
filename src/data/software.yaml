@@ -1,0 +1,21 @@
+# Software I built or co-built. image: file in public/images/software/ (or pubs/)
+- name: Training Village
+  text: "Open, low-cost platform where groups of mice live together and train themselves in cognitive tasks around the clock. Built with the Brain Circuits and Behavior Lab."
+  href: "https://learningcircuitslab.github.io/resources/"
+  image: /images/research/training-village-illustration.webp
+  tags: [Python, Hardware, Behaviour]
+- name: brain-locations-visualizer
+  text: "Elegant 2D and 3D visualisations of the locations of optic fibres and pipette tips from stereotactic surgeries in mice."
+  href: "https://github.com/HernandoMV/brain-locations-visualizer"
+  image: /images/software/brainlocviz.webp
+  tags: [Python]
+- name: czi-roisplitter
+  text: "ImageJ interface to select regions of interest in large .czi images and split them into smaller tiles for analysis, keeping what is needed to rebuild them."
+  href: "https://github.com/HernandoMV/czi-roisplitter"
+  image: /images/software/roisplitter.webp
+  tags: [Python, Java, ImageJ]
+- name: Quantification of lesions
+  text: "Image analysis tools that quantify the lesioned area of specified brain regions in histological sections."
+  href: "https://github.com/HernandoMV/quantification-of-lesions"
+  image: /images/software/lesions.webp
+  tags: [Python, Java, ImageJ]

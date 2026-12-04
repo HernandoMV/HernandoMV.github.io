@@ -1,0 +1,109 @@
+# My publications, newest first. Edit freely; the site rebuilds on push to main.
+# Fields: title, authors, journal, year, doi or url, preprint, code, image (in public/images/pubs/), summary,
+#         selected (shown as a card on the home and publications pages; needs an image), type (article, review, chapter, thesis)
+- id: training-village-2026
+  title: "The Training Village: an open platform for continuous testing of rodents in cognitive tasks"
+  authors: "Serrano-Porcar B*, Marin-Campos R*, Rodríguez J, Barezzi C, …, Martínez Vergara H, de la Rocha J"
+  journal: "eLife (Reviewed Preprint)"
+  year: 2026
+  doi: "10.7554/eLife.111110.1"
+  image: "training-village.webp"
+  summary: "An open-source, affordable and fully automated system in which groups of mice live in enriched arenas and train individually, around the clock, in cognitive tasks."
+  selected: true
+- id: platynereis-atlas-2025
+  title: "A whole-body cell type atlas mapped into an electron microscopy volume of an annelid worm"
+  authors: "Oel AP*, Cros CCDR*, Pan L*, Buglakova E*, Haury Parra S*, …, Martínez Vergara H, …, Kreshuk A, Arendt D"
+  journal: "bioRxiv"
+  year: 2025
+  doi: "10.1101/2025.10.30.685666"
+  image: "platycell.webp"
+  summary: "A single-cell transcriptome mapped onto every cell of an entire animal, revealing neuronal families conserved with vertebrates."
+  selected: true
+- id: ape-2025
+  title: "Dopaminergic action prediction errors serve as a value-free teaching signal"
+  authors: "Greenstreet F*, Martínez Vergara H*, Johansson Y*, Pati S, Schwarz L, …, Clopath C, Stephenson-Jones M"
+  journal: "Nature"
+  year: 2025
+  doi: "10.1038/s41586-025-09008-9"
+  image: "ape.webp"
+  summary: "Dopamine in the tail of the striatum signals the difference between the expected and the performed action, a value-free teaching signal that makes stimulus–action associations stable."
+  featured: true
+  selected: true
+- id: alzheimer-biomarker-2025
+  title: "Multimodal blood-based biomarker panel reveals altered lysosomal ionic content in Alzheimer's disease"
+  authors: "Deivasigamani S, Thekkan S, Vergara HM, Conolly O, …, Krishnan Y, Modi S"
+  journal: "ACS Chemical Biology"
+  year: 2025
+  doi: "10.1021/acschembio.4c00602"
+- id: mobie-2023
+  title: "MoBIE: a Fiji plugin for sharing and exploration of multi-modal cloud-hosted big image data"
+  authors: "Pape C*, Meechan K*, Moreva E, …, Vergara HM, …, Kreshuk A, Schwab Y, Tischer C"
+  journal: "Nature Methods"
+  year: 2023
+  doi: "10.1038/s41592-023-01776-4"
+- id: platycell-2021
+  title: "Whole-body integration of gene expression and single-cell morphology"
+  authors: "Vergara HM*, Pape C*, Meechan KI*, …, Kreshuk A, Tischer C, Arendt D"
+  journal: "Cell"
+  year: 2021
+  doi: "10.1016/j.cell.2021.07.017"
+  image: "platycell.webp"
+  summary: "An electron microscopy volume of an entire animal integrated with a cellular-resolution gene expression atlas, giving molecular and morphological information for every cell."
+- id: nereid-brain-2021
+  title: "The conserved core of the nereid brain: circular CNS, apical nervous system and lhx6-arx-dlx neurons"
+  authors: "Arendt D, Quintana Urzainqui I, Vergara HM"
+  journal: "Current Opinion in Neurobiology"
+  year: 2021
+  doi: "10.1016/j.conb.2021.11.008"
+  type: review
+- id: ibl-2021
+  title: "Standardized and reproducible measurement of decision-making in mice"
+  authors: "The International Brain Laboratory, Aguillon-Rodriguez V, Angelaki D, …, Vergara H, …, Zador AM"
+  journal: "eLife"
+  year: 2021
+  doi: "10.7554/eLife.63711"
+- id: mir206-2018
+  title: "miR-206 is required for changes in cell adhesion that drive muscle cell morphogenesis in Xenopus laevis"
+  authors: "Vergara HM*, Ramirez J*, Rosing T, Nave C, …, Adams M, Domingo CR"
+  journal: "Developmental Biology"
+  year: 2018
+  doi: "10.1016/j.ydbio.2018.03.021"
+- id: scrnaseq-2018
+  title: "Whole-body single-cell sequencing reveals transcriptional domains in the annelid larval body"
+  authors: "Achim K*, Eling N*, Vergara HM, …, Arendt D"
+  journal: "Molecular Biology and Evolution"
+  year: 2018
+  doi: "10.1093/molbev/msx336"
+- id: pnas-2017
+  title: "Whole-organism cellular gene-expression atlas reveals conserved cell types in the ventral nerve cord of Platynereis dumerilii"
+  authors: "Vergara HM, Bertucci PY, Hantz P, Tosches MA, Achim K, Vopalensky P, Arendt D"
+  journal: "PNAS"
+  year: 2017
+  doi: "10.1073/pnas.1610602114"
+- id: nereid-rise-2021
+  title: "The Nereid on the rise: Platynereis as a model system"
+  authors: "Özpolat BD, Randel N, Williams EA, …, Vergara HM, …, Raible F, Arendt D"
+  journal: "EvoDevo"
+  year: 2021
+  url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8477482"
+  type: review
+- id: spatial-transcriptomics-2018
+  title: "Spatial transcriptomics: constructing a single-cell resolution transcriptome-wide expression atlas"
+  authors: "Achim K, Vergara HM, Pettit JB"
+  journal: "RNA Detection: Methods and Protocols (Methods in Molecular Biology)"
+  year: 2018
+  doi: "10.1007/978-1-4939-7213-5_7"
+  type: chapter
+- id: phd-thesis-2016
+  title: "Descriptive and functional approaches for a system-level understanding of Platynereis dumerilii and the evolution of locomotor circuits in Bilateria"
+  authors: "Martínez Vergara H"
+  journal: "PhD thesis, Heidelberg University"
+  year: 2016
+  url: "https://archiv.ub.uni-heidelberg.de/volltextserver/id/eprint/22140"
+  type: thesis
+- id: sdf1-2014
+  title: "The role of Sdf-1α signaling in Xenopus laevis somite morphogenesis"
+  authors: "Leal MA, Fickel SR, Sabillo A, Ramirez J, Vergara HM, Nave C, Saw D, Domingo CR"
+  journal: "Developmental Dynamics"
+  year: 2014
+  doi: "10.1002/dvdy.24092"

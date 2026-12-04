@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { pub: CollectionEntry<'publications'>['data']; compact?: boolean; thumb?: boolean }
+const { pub, compact = false, thumb = false } = Astro.props;
+import { pubHref } from '../lib/pubs';
+const href = pubHref(pub);
+// Bold my name in author lists
+const authors = pub.authors.replace(/(Martínez Vergara H|Martinez Vergara H|Vergara HM|Vergara H\b)/g, '<strong>$1</strong>');
+const typeLabel = { review: 'Review', chapter: 'Book chapter', thesis: 'PhD thesis', article: '' }[pub.type];
+---
+<article class:list={['pub', { compact }]}>
+  {!compact && thumb && pub.image && <img class="thumb" src={`/images/pubs/${pub.image}`} alt="" loading="lazy" width="160" height="110" />}
+  <div>
+    <h3>{href ? <a href={href}>{pub.title}</a> : pub.title}</h3>
+    {!compact && <p class="authors" set:html={authors} />}
+    <p class="meta"><em>{pub.journal}</em> · {pub.year}{typeLabel && <span class="lab">{typeLabel}</span>}</p>
+    {!compact && pub.summary && <p class="summary">{pub.summary}</p>}
+    {!compact && (
+      <p class="links">
+        {href && <a href={href}>Paper</a>}
+        {pub.preprint && <a href={pub.preprint}>Preprint</a>}
+        {pub.code && <a href={pub.code}>Code</a>}
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .pub { display: grid; grid-template-columns: 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .pub:has(.thumb) { grid-template-columns: 160px 1fr; }
+  @media (max-width: 560px) { .pub:has(.thumb) { grid-template-columns: 1fr; } .thumb { max-width: 220px; } }
+  .thumb { border-radius: 10px; background: #ffffff; padding: 6px; object-fit: contain; width: 160px; height: auto; }
+  h3 { font-family: var(--font-sans); font-size: 1.08rem; font-weight: 600; line-height: 1.4; margin: 0 0 .35em; }
+  h3 a { color: var(--text); text-decoration: none; }
+  h3 a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .authors, .meta, .summary { margin: 0 0 .35em; font-size: .95rem; }
+  .authors { color: var(--muted); }
+  .authors :global(strong) { color: var(--text); font-weight: 600; }
+  .meta { color: var(--muted); }
+  .lab { margin-left: .6em; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent-ink); background: var(--accent-soft); padding: .15em .5em; border-radius: 4px; }
+  .links { display: flex; gap: 14px; font-size: .9rem; font-weight: 600; margin: .4em 0 0; }
+  .compact { padding: 14px 0; }
+  .compact h3 { font-size: 1rem; }
+</style>

@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import PubItem from '../components/PubItem.astro';
+import { getPublications } from '../lib/pubs';
+import { marked } from '../lib/inline';
+import { parse } from '../lib/yaml';
+import raw from '../data/cv.yaml?raw';
+
+type Entry = { what: string; where: string; when: string; points?: string[] };
+type Item = { text: string; when?: string };
+const cv = parse(raw) as {
+  positions: Entry[]; education: Entry[]; grants: Item[]; projects: Item[]; supervision: Item[]; teaching: Item[];
+  service: Item[]; reviewing: Item[]; outreach: Item[]; talks: Item[]; training: Item[]; skills: string[];
+};
+const pubs = await getPublications();
+
+const entrySections = [
+  { id: 'positions', title: 'Positions', items: cv.positions },
+  { id: 'education', title: 'Education', items: cv.education },
+];
+const listSections = [
+  { id: 'grants', title: 'Grants and awards', items: cv.grants },
+  { id: 'projects', title: 'Other research projects', items: cv.projects },
+  { id: 'supervision', title: 'Supervision', items: cv.supervision },
+  { id: 'service', title: 'Service and leadership', items: cv.service },
+  { id: 'talks', title: 'Selected talks and posters', items: cv.talks },
+  { id: 'teaching', title: 'Teaching', items: cv.teaching },
+  { id: 'reviewing', title: 'Reviewing and editing', items: cv.reviewing },
+  { id: 'outreach', title: 'Outreach', items: cv.outreach },
+  { id: 'training', title: 'Additional training', items: cv.training },
+];
+const nav = [...entrySections, { id: 'publications', title: 'Publications' }, ...listSections, { id: 'skills', title: 'Skills' }];
+---
+<Base title="CV" description="Curriculum vitae of Hernando Martínez Vergara, Ramón y Cajal fellow at IDIBAPS, Barcelona.">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Curriculum vitae</span>
+      <h1>CV</h1>
+      <p class="lead">Neuroscientist working across systems neuroscience, behaviour, computation and molecular biology. Group leader at IDIBAPS since 2024.</p>
+    </div>
+    <div class="container layout">
+      <nav class="toc" aria-label="CV sections">
+        <ul>{nav.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ul>
+      </nav>
+      <div class="cv">
+        {entrySections.map((s) => (
+          <section id={s.id} class="block">
+            <h2>{s.title}</h2>
+            <ol class="entries">
+              {s.items.map((e) => (
+                <li class="entry">
+                  <span class="when">{e.when}</span>
+                  <div>
+                    <h3>{e.what}</h3>
+                    <p class="where" set:html={marked(e.where)} />
+                    {e.points && <ul class="points">{e.points.map((p) => <li set:html={marked(p)} />)}</ul>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+
+        <section id="publications" class="block">
+          <h2>Publications</h2>
+          <p class="note">* Equal contribution. Also on <a href="/publications/">the publications page</a> and <a href="https://scholar.google.com/citations?user=85xaFPUAAAAJ">Google Scholar</a>.</p>
+          {pubs.map((p) => <PubItem pub={p} />)}
+        </section>
+
+        {listSections.map((s) => (
+          <section id={s.id} class="block">
+            <h2>{s.title}</h2>
+            <ul class="list">
+              {s.items.map((i) => (
+                <li><span class="when">{i.when}</span><span set:html={marked(i.text)} /></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+
+        <section id="skills" class="block">
+          <h2>Skills</h2>
+          <ul class="tags">{cv.skills.map((s) => <li class="tag">{s}</li>)}</ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout { display: grid; gap: 40px; grid-template-columns: 1fr; margin-top: 32px; }
+  @media (min-width: 960px) { .layout { grid-template-columns: 220px 1fr; gap: 56px; } }
+  .toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { display: block; text-decoration: none; font-size: .9rem; font-weight: 500; color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
+  .toc a:hover { color: var(--accent-ink); border-color: var(--accent); }
+  @media (min-width: 960px) {
+    .toc { position: sticky; top: 92px; align-self: start; }
+    .toc ul { flex-direction: column; gap: 2px; border-left: 2px solid var(--line); }
+    .toc a { border: 0; border-radius: 0; padding: 5px 14px; margin-left: -2px; border-left: 2px solid transparent; }
+    .toc a:hover { border-left-color: var(--accent); }
+  }
+  .cv { min-width: 0; max-width: 52rem; }
+  .block { padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+  .block:last-child { border-bottom: 0; }
+  .block h2 { font-size: 1.7rem; margin-bottom: .8em; }
+  .entries { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+  .entry { display: grid; grid-template-columns: 1fr; gap: 4px; }
+  @media (min-width: 640px) { .entry { grid-template-columns: 130px 1fr; gap: 24px; } }
+  .entry h3 { font-family: var(--font-sans); font-size: 1.1rem; margin: 0 0 .1em; }
+  .where { color: var(--muted); margin: 0 0 .4em; }
+  .points { margin: .4em 0 0; padding-left: 1.2em; font-size: .97rem; }
+  .points li { margin: .25em 0; }
+  .when { font-size: .85rem; font-weight: 700; color: var(--accent-ink); letter-spacing: .02em; padding-top: 3px; }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { display: grid; grid-template-columns: 1fr; gap: 0 24px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  @media (min-width: 640px) { .list li { grid-template-columns: 130px 1fr; } }
+  .list li:last-child { border-bottom: 0; }
+  .note { color: var(--muted); font-size: .95rem; }
+</style>
