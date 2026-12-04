@@ -1,0 +1,37 @@
+# Highlights, newest first on the site. Dates: YYYY-MM-DD (only month and year are shown).
+# "title" accepts inline Markdown: [text](url), *italic*, **bold**. "link" (optional) makes the item clickable.
+- id: rl26
+  date: 2026-11-01
+  tag: Research
+  title: "New research line with [Marianna Spatola](https://www.clinicbarcelona.org/en/professionals/marianna-spatola) on [sleep and learning in autoimmune encephalitis](https://learningcircuitslab.github.io/research/sleep-learning-autoimmune-encephalitis/)."
+  link: "https://learningcircuitslab.github.io/research/sleep-learning-autoimmune-encephalitis/"
+- id: training-village
+  date: 2026-09-01
+  tag: Paper
+  title: "The [Training Village](https://doi.org/10.7554/eLife.111110.1), an open platform for automated rodent training, is out in *eLife*."
+  link: "https://doi.org/10.7554/eLife.111110.1"
+- id: fens-satellite-2026
+  date: 2026-07-05
+  tag: Event
+  title: "I co-organise the FENS Forum 2026 satellite [*From neural circuits to choices*](https://barccsyn.org/meetings/satellite) with Albert Compte and Jaime de la Rocha."
+  link: "https://barccsyn.org/meetings/satellite"
+- id: senc-2026
+  date: 2026-06-15
+  tag: Award
+  title: "Named a [Young Ambassador of the Spanish Society of Neuroscience (SENC)](https://www.senc.es/en/jovenes-embajadores-senc-senc-j-ambassador-distinction-2/)."
+  link: "https://www.senc.es/en/jovenes-embajadores-senc-senc-j-ambassador-distinction-2/"
+- id: barccsyn-2026
+  date: 2026-05-28
+  tag: Event
+  title: "I co-organise [BARCCSYN 2026](https://www.crm.cat/barccsyn_2026/), the Barcelona Computational, Cognitive and Systems Neuroscience meeting."
+  link: "https://www.crm.cat/barccsyn_2026/"
+- id: nature-2025
+  date: 2025-06-01
+  tag: Paper
+  title: "[Dopaminergic action prediction errors serve as a value-free teaching signal](https://doi.org/10.1038/s41586-025-09008-9) is published in *Nature*."
+  link: "https://doi.org/10.1038/s41586-025-09008-9"
+- id: start
+  date: 2024-04-01
+  tag: Lab
+  title: "I start the [Learning Circuits Lab](https://learningcircuitslab.github.io/) at IDIBAPS as a Ramón y Cajal fellow."
+  link: "https://learningcircuitslab.github.io/"

@@ -1,0 +1,29 @@
+---
+import { EMAIL, EMAIL_PERSONAL, profiles } from '../data/links';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div>
+      <p class="name">Hernando Martínez Vergara</p>
+      <p>Ramón y Cajal Fellow · <a href="https://learningcircuitslab.github.io/">Learning Circuits Lab</a><br />
+        <a href="https://www.clinicbarcelona.org/en/idibaps">Fundació de Recerca Clínic Barcelona – IDIBAPS</a><br />
+        C/ del Rosselló 149, 08036 Barcelona, Spain</p>
+      <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a><br /><a href={`mailto:${EMAIL_PERSONAL}`}>{EMAIL_PERSONAL}</a></p>
+    </div>
+    <ul class="social">
+      {profiles.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+    </ul>
+  </div>
+  <div class="container legal"><small>© {year} Hernando Martínez Vergara · Built with <a href="https://astro.build">Astro</a>, hosted on GitHub Pages.</small></div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); background: var(--bg-alt); padding: 48px 0 24px; font-size: .95rem; color: var(--muted); }
+  .cols { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .cols { grid-template-columns: 1.4fr 1fr; } }
+  .name { font-family: var(--font-serif); font-size: 1.2rem; color: var(--text); font-weight: 600; margin-bottom: .4em; }
+  .social { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 6px 28px; align-content: start; }
+  .social a { font-weight: 600; text-decoration: none; }
+  .legal { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>

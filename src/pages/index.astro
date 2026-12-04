@@ -1,0 +1,292 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPublications, pubHref } from '../lib/pubs';
+import { marked } from '../lib/inline';
+import { EMAIL, EMAIL_PERSONAL, profiles } from '../data/links';
+
+const LAB = 'https://learningcircuitslab.github.io';
+const pubs = await getPublications();
+const selected = pubs.filter((p) => p.selected);
+const news = (await getCollection('news')).map((n) => n.data).sort((a, b) => +b.date - +a.date).slice(0, 5);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+
+// Current research, as run in the lab (cards link to the lab's research pages)
+const current = [
+  {
+    title: 'Midbrain circuits for learned actions',
+    q: 'How do the outputs of the basal ganglia shape behaviour?',
+    img: '/images/research/midbrain-brainrender.png',
+    href: `${LAB}/research/midbrain-instrumental-learning/`,
+  },
+  {
+    title: 'Learned and innate behaviour',
+    q: 'How does the striatum take part in instinctive responses, like escaping a threat?',
+    img: '/images/research/escape-or-approach.webp',
+    href: `${LAB}/research/innate-escape/`,
+  },
+  {
+    title: 'Automated, open behaviour',
+    q: 'How can we follow learning as it unfolds, in many animals and over months?',
+    img: '/images/research/training-village-illustration.webp',
+    href: `${LAB}/research/automated-behaviour/`,
+  },
+  {
+    title: 'Sleep, learning and autoimmune encephalitis',
+    q: 'How do sleep, learning and the immune system interact in the brain?',
+    img: '/images/research/cortex.webp',
+    href: `${LAB}/research/sleep-learning-autoimmune-encephalitis/`,
+    cover: true,
+  },
+];
+const earlier = [
+  {
+    title: 'Dopamine teaching signals',
+    q: 'Dopamine in the tail of the striatum signals an action prediction error, a value-free teaching signal.',
+    img: '/images/pubs/ape.webp',
+    href: 'https://doi.org/10.1038/s41586-025-09008-9',
+    where: 'Sainsbury Wellcome Centre',
+  },
+  {
+    title: 'Evolution of neural circuits',
+    q: 'Whole-body atlases of a marine worm revealed neuron types conserved across animals.',
+    img: '/images/pubs/platycell.webp',
+    href: 'https://doi.org/10.1016/j.cell.2021.07.017',
+    where: 'EMBL Heidelberg',
+  },
+];
+
+// Career path, oldest first
+const path = [
+  { years: '2005–09', city: 'Barcelona', place: 'Universitat Autònoma de Barcelona', what: 'BSc Biotechnology' },
+  { years: '2009–10', city: 'London', place: "King's College London", what: 'MSc Bioinformatics' },
+  { years: '2010–12', city: 'San Francisco', place: 'San Francisco State University', what: 'MSc Cell & Developmental Biology' },
+  { years: '2012–17', city: 'Heidelberg', place: 'EMBL', what: 'PhD and postdoc, evolution of nervous systems' },
+  { years: '2018–23', city: 'London', place: 'Sainsbury Wellcome Centre, UCL', what: 'EMBO fellow, systems neuroscience' },
+  { years: '2023–24', city: 'Industry', place: 'EsyaLabs', what: 'Head of Neuroanalytics, diagnostics start-up' },
+  { years: '2024–', city: 'Barcelona', place: 'IDIBAPS', what: 'Ramón y Cajal fellow, group leader', now: true },
+];
+---
+<Base>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Neuroscientist · IDIBAPS, Barcelona</span>
+        <h1>Hernando <span class="hl">Martínez Vergara</span></h1>
+        <p class="lead">I study how the basal ganglia turn experience into learned behaviour, and how learned actions take control of innate, hard-wired responses. I lead the <a href={LAB}>Learning Circuits Lab</a> as a Ramón y Cajal fellow.</p>
+        <div class="cta">
+          <a class="btn" href={LAB}>Visit the lab</a>
+          <a class="btn ghost" href="/cv/">Curriculum vitae</a>
+        </div>
+        <ul class="profiles">
+          {profiles.slice(0, 4).map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+          <li><a href={`mailto:${EMAIL}`}>Email (work)</a></li>
+          <li><a href={`mailto:${EMAIL_PERSONAL}`}>Email (personal)</a></li>
+        </ul>
+      </div>
+      <div class="portrait">
+        <img src="/images/Hernando.webp" alt="Portrait of Hernando Martínez Vergara" width="600" height="600" />
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section alt" id="about">
+    <div class="container about">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2>From worms to mice, from genes to behaviour</h2>
+      </div>
+      <div class="prose">
+        <p>I am a Ramón y Cajal fellow at <a href="https://www.clinicbarcelona.org/en/idibaps">IDIBAPS</a>, where I started the <a href={LAB}>Learning Circuits Lab</a> in April 2024 within the <a href="https://www.braincircuitsbehavior.org/">Brain Circuits and Behavior Lab</a>. My group studies how the basal ganglia control learned behaviour, and how learned behaviour takes control of the midbrain circuits that drive innate responses.</p>
+        <p>For my PhD at the <a href="https://www.embl.org/sites/heidelberg">European Molecular Biology Laboratory</a> I studied the evolution of the nervous system in the marine annelid <em>Platynereis dumerilii</em>, building a <a href="https://doi.org/10.1073/pnas.1610602114">whole-body gene expression atlas</a> and integrating it with <a href="https://doi.org/10.1093/molbev/msx336">single-cell sequencing</a> and a <a href="https://doi.org/10.1016/j.cell.2021.07.017">whole-body electron microscopy map</a>.</p>
+        <p>As an EMBO fellow at the <a href="https://www.sainsburywellcome.org/">Sainsbury Wellcome Centre</a> in London I turned to the striatal circuits that let mice learn auditory associations, and found with colleagues that <a href="https://doi.org/10.1038/s41586-025-09008-9">dopamine signals an action prediction error</a>, a value-free teaching signal. In 2023 I led the computational division of a start-up developing diagnostics for neurodegeneration.</p>
+        <p>I care about open science and open hardware, and about building community: I co-organise the <a href="https://barccsyn.org/">BARCCSYN</a> meetings in Barcelona and am a Young Ambassador of the Spanish Society of Neuroscience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Path -->
+  <section class="section" id="path">
+    <div class="container">
+      <span class="eyebrow">Path</span>
+      <h2>Seven stops, four countries</h2>
+      <ol class="path">
+        {path.map((s) => (
+          <li class:list={['stop reveal', { now: s.now }]}>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="yrs">{s.years}</span>
+            <span class="city">{s.city}</span>
+            <span class="place">{s.place}</span>
+            <span class="what">{s.what}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="section alt" id="research">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Research</span>
+          <h2>What I work on now</h2>
+        </div>
+        <a class="more" href={`${LAB}/research/`}>All research at the lab</a>
+      </div>
+      <div class="grid cols-4">
+        {current.map((r) => (
+          <a class="card reveal" href={r.href}>
+            <div class:list={['media', { cover: r.cover }]}><img src={r.img} alt="" loading="lazy" width="600" height="375" /></div>
+            <div class="body">
+              <h3>{r.title}</h3>
+              <p class="q">{r.q}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <h3 class="sub">Earlier work</h3>
+      <div class="grid cols-2 earlier">
+        {earlier.map((r) => (
+          <a class="card row reveal" href={r.href}>
+            <div class="media"><img src={r.img} alt="" loading="lazy" width="600" height="375" /></div>
+            <div class="body">
+              <span class="where">{r.where}</span>
+              <h3>{r.title}</h3>
+              <p class="q">{r.q}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected publications + highlights -->
+  <section class="section" id="publications">
+    <div class="container split">
+      <div>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Publications</span>
+            <h2>Selected papers</h2>
+          </div>
+          <a class="more" href="/publications/">All publications</a>
+        </div>
+        <ul class="sel">
+          {selected.map((p) => (
+            <li class="reveal">
+              <a href={pubHref(p)}>
+                {p.image && <img src={`/images/pubs/${p.image}`} alt="" loading="lazy" width="160" height="110" />}
+                <span>
+                  <span class="meta"><em>{p.journal}</em> · {p.year}</span>
+                  <span class="t">{p.title}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Highlights</span>
+            <h2>Recently</h2>
+          </div>
+        </div>
+        <ul class="news">
+          {news.map((n) => (
+            <li class="reveal">
+              <span class="date">{fmt(n.date)}{n.tag && <span class="ntag">{n.tag}</span>}</span>
+              <p set:html={marked(n.title)} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join band -->
+  <section class="band">
+    <div class="container band-inner">
+      <div>
+        <h2>Want to work together?</h2>
+        <p>I am always happy to hear from students and postdocs interested in learning, the basal ganglia and behaviour.</p>
+      </div>
+      <a class="btn light" href={`${LAB}/join/`}>Open positions at the lab</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 64px 0 72px; background:
+    radial-gradient(1200px 500px at 85% -10%, var(--accent-soft), transparent 60%), var(--bg); }
+  .hero-grid { display: grid; gap: 40px; align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.35fr 1fr; gap: 64px; } }
+  .hero h1 { margin-bottom: .35em; }
+  .hl { color: var(--accent-ink); display: inline-block; }
+  .hero .lead { margin-bottom: 1.6em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .profiles { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .95rem; }
+  .profiles a { font-weight: 600; text-decoration: none; color: var(--muted); }
+  .profiles a:hover { color: var(--accent-ink); }
+  .portrait { position: relative; max-width: 380px; justify-self: center; width: 100%; }
+  .portrait::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; border-radius: 28px; background: var(--accent); opacity: .9; }
+  .portrait img { position: relative; border-radius: 28px; aspect-ratio: 1; object-fit: cover; width: 100%; box-shadow: var(--shadow); }
+  @media (max-width: 879px) { .portrait { max-width: 260px; order: -1; justify-self: start; } .portrait::before { inset: 12px -12px -12px 12px; } }
+
+  .about { display: grid; gap: 24px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .about { grid-template-columns: 1fr 1.6fr; gap: 64px; } }
+
+  /* Career path */
+  .path { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 0; position: relative; }
+  .stop { position: relative; display: grid; grid-template-columns: 28px 1fr; column-gap: 14px; padding: 0 0 26px; }
+  .stop::before { content: ''; position: absolute; left: 7px; top: 16px; bottom: 0; width: 2px; background: var(--line); }
+  .stop:last-child::before { display: none; }
+  .dot { grid-row: 1 / span 4; width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); position: relative; z-index: 1; }
+  .stop.now .dot { background: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft); }
+  .yrs { font-size: .8rem; font-weight: 700; letter-spacing: .08em; color: var(--accent-ink); grid-column: 2; }
+  .city { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; line-height: 1.2; grid-column: 2; }
+  .place { font-weight: 600; font-size: .95rem; grid-column: 2; }
+  .what { color: var(--muted); font-size: .92rem; line-height: 1.4; grid-column: 2; }
+  @media (min-width: 980px) {
+    .path { grid-template-columns: repeat(7, 1fr); gap: 16px; }
+    .stop { display: flex; flex-direction: column; padding: 34px 0 0; }
+    .stop::before { left: 0; right: -16px; top: 7px; bottom: auto; width: auto; height: 2px; }
+    .dot { position: absolute; top: 0; left: 0; margin: 0; grid-row: auto; }
+    .city { margin: 2px 0 4px; }
+  }
+
+  .grid.cols-4 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .grid.cols-4 h3 { font-size: 1.15rem; }
+  .sub { margin: 48px 0 20px; font-size: 1.3rem; }
+  .card.row { flex-direction: row; }
+  .card.row .media { flex: 0 0 38%; aspect-ratio: auto; }
+  @media (max-width: 520px) { .card.row { flex-direction: column; } .card.row .media { flex: none; aspect-ratio: 16/10; } }
+  .where { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+
+  .split { display: grid; gap: 56px; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { .split { grid-template-columns: 1.3fr 1fr; } }
+  .sel { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .sel a { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: inherit; transition: transform .2s ease, border-color .2s ease; }
+  .sel a:hover { transform: translateY(-2px); border-color: var(--accent); color: inherit; }
+  .sel img { width: 120px; aspect-ratio: 16/11; object-fit: contain; background: #fff; border-radius: 8px; padding: 4px; }
+  .sel .meta { display: block; font-size: .82rem; font-weight: 600; color: var(--accent-ink); }
+  .sel .t { display: block; font-weight: 600; line-height: 1.35; }
+  @media (max-width: 480px) { .sel a { grid-template-columns: 1fr; } .sel img { width: 100%; max-width: 220px; } }
+
+  .news { list-style: none; padding: 0; margin: 0; }
+  .news li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .news li:first-child { padding-top: 0; }
+  .news p { margin: 0; font-size: .98rem; }
+  .date { display: flex; gap: 10px; align-items: center; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .ntag { font-size: .7rem; background: var(--accent-soft); color: var(--accent-ink); padding: .1em .5em; border-radius: 4px; }
+
+  .band { background: var(--band); color: #fff; padding: 56px 0; }
+  .band-inner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .band h2 { color: #fff; margin-bottom: .3em; }
+  .band p { margin: 0; opacity: .9; max-width: 40rem; }
+  .btn.light { background: #fff; color: #00756f; }
+  .btn.light:hover { background: #e3f4f2; color: #00756f; }
+</style>
